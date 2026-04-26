@@ -6,8 +6,17 @@
 
 bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarget, const TArray<int>& Data, int32 Width, int32 Height)
 {
-    if (!RenderTarget || Data.Num() < Width * Height)
-        return false;
+    if (!RenderTarget)
+    {
+        UE_LOG(LogTemp, Error, TEXT("no RenderTarget"));
+        return false;   
+    }
+    
+    if (Data.Num() < Width * Height)
+    {
+        UE_LOG(LogTemp, Error, TEXT("Data Mismatch"));
+        return false;   
+    }
 
     if (RenderTarget->GetFormat() != PF_R16F)
     {
@@ -28,14 +37,17 @@ bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarge
     FMemory::Memcpy(DataCopy, HalfData.GetData(), DataSize);
     
     FUpdateTextureRegion2D Region;
-    Region.DestX = 0; Region.DestY = 0;
-    Region.SrcX  = 0; Region.SrcY  = 0;
+    Region.DestX = 0; 
+    Region.DestY = 0;
+    Region.SrcX  = 0; 
+    Region.SrcY  = 0;
     Region.Width  = Width;
     Region.Height = Height;
     
     FTextureRenderTargetResource* RTResource = RenderTarget->GameThread_GetRenderTargetResource();
     if (!RTResource)
     {
+        UE_LOG(LogTemp, Error, TEXT("no RTResource"));
         FMemory::Free(DataCopy);
         return false;
     }
@@ -44,7 +56,11 @@ bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarge
         [RTResource, Region, DataCopy, Width, DataSize](FRHICommandListImmediate& RHICmdList)
         {
             const FTextureRHIRef& TextureRHI = RTResource->GetRenderTargetTexture();
-            if (!TextureRHI) return;
+            if (!TextureRHI)
+            {
+                UE_LOG(LogTemp, Error, TEXT("no TextureRHI"));
+                return;
+            }
 
             const uint32 SourcePitch = Width * sizeof(FFloat16);
             FUpdateTextureRegion2D RegionCopy = Region; 
@@ -59,6 +75,6 @@ bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarge
             
             FMemory::Free(DataCopy);
         });
-
+    
     return true;
 }
