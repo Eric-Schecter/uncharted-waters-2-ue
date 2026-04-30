@@ -30,7 +30,7 @@ struct FPortDetail
 	FString Name; 
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	FVector2D Position;
+	FIntPoint Position;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 Economy = 0;
@@ -54,7 +54,7 @@ struct FPortDetail
 	FItemShopData ItemShop;
 	
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
-	TMap<FString, FIntVector2> Buildings;
+	TMap<FString, FIntPoint> Buildings;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite)
 	int32 Tileset = 0;
