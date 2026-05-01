@@ -16,5 +16,5 @@ class UNCHARTEDWATERS2_API UTextureDataUpdater : public UBlueprintFunctionLibrar
 	
 public:
 	UFUNCTION(BlueprintCallable, Category = "Texture Data")
-	static bool UpdateRenderTarget(UTextureRenderTarget2D* RenderTarget, const TArray<int>& Data, int32 Width, int32 Height);
+	static bool UpdateRenderTarget(UTextureRenderTarget2D* RenderTarget, const TArray<int32>& Data, int32 Width, int32 Height);
 };

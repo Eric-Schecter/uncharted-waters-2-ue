@@ -4,7 +4,7 @@
 #include "RenderingThread.h"
 #include "RHICommandList.h"
 
-bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarget, const TArray<int>& Data, int32 Width, int32 Height)
+bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarget, const TArray<int32>& Data, int32 Width, int32 Height)
 {
     if (!RenderTarget)
     {
@@ -18,23 +18,23 @@ bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarge
         return false;   
     }
 
-    if (RenderTarget->GetFormat() != PF_R16F)
+    if (RenderTarget->RenderTargetFormat != RTF_R32f)
     {
-        UE_LOG(LogTemp, Error, TEXT("UpdateRenderTarget: should be PF_R16F"));
+        UE_LOG(LogTemp, Error, TEXT("UpdateRenderTarget: should be R32f"));
         return false;
     }
     
     const int32 PixelCount = Width * Height;
-    TArray<FFloat16> HalfData;
-    HalfData.SetNumUninitialized(PixelCount);
+    TArray<FFloat32> FloatData;
+    FloatData.SetNumUninitialized(PixelCount);
     for (int32 i = 0; i < PixelCount; i++)
     {
-        HalfData[i] = Data[i];
+        FloatData[i] = Data[i];
     }
 
-    const int32 DataSize = PixelCount * sizeof(FFloat16);
+    const int32 DataSize = PixelCount * sizeof(FFloat32);
     uint8* DataCopy = static_cast<uint8*>(FMemory::Malloc(DataSize));
-    FMemory::Memcpy(DataCopy, HalfData.GetData(), DataSize);
+    FMemory::Memcpy(DataCopy, FloatData.GetData(), DataSize);
     
     FUpdateTextureRegion2D Region;
     Region.DestX = 0; 
@@ -62,7 +62,7 @@ bool UTextureDataUpdater::UpdateRenderTarget(UTextureRenderTarget2D* RenderTarge
                 return;
             }
 
-            const uint32 SourcePitch = Width * sizeof(FFloat16);
+            const uint32 SourcePitch = Width * sizeof(FFloat32);
             FUpdateTextureRegion2D RegionCopy = Region; 
 
             RHIUpdateTexture2D(
