@@ -23,7 +23,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-          ref: 70349d54ffc9ef7d33f7efc0e0d7fb35c85451da
+          ref: d6c1dbd4976c97d0122c1c2d53cceeee1d4a0989
       - name: Expand UE WebAssembly and check game assets
         run: node prepare.cjs site
       - uses: actions/configure-pages@v5
