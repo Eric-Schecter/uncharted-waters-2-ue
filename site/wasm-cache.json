@@ -1,0 +1,16 @@
+[
+  {"url": "Engine/Config/StagedBuild_UnchartedWaters2.ini", "size": 3, "sha1": "57218c316b6921e2cd61027a2387edc31a2d9471", "br": 0},
+  {"url": "Engine/Content/Renderer/TessellationTable.bin", "size": 259568, "sha1": "3a3402ca2d3531ab8352c818ea1181288bd78c72", "br": 118561},
+  {"url": "Engine/GlobalShaderCache-SP_WEBGPU_ES3_1_DEFERRED.bin", "size": 844196, "sha1": "79e414b559f5893f8aeae4ed23fc2906407f56f7", "br": 120948, "tier": "deferred"},
+  {"url": "UnchartedWaters2/Binaries/Wasm/UnchartedWaters2.js", "size": 507942, "sha1": "d247dad652bf01ad3563de265ee4accd6c169ff2", "br": 102428},
+  {"url": "UnchartedWaters2/Binaries/Wasm/UnchartedWaters2.wasm", "size": 210659992, "sha1": "502ec9afa22e9c5cd79ba39ab5b05fb4c300214d", "br": 42800397, "code": "ae98c8b2347622e9eaaa93ef890c1d6feec56eb1"},
+  {"url": "UnchartedWaters2/Content/Paks/UnchartedWaters2-Wasm.pak", "size": 9300010, "sha1": "5e2a5a2e687823d7ff28e71324f63edb4558b719", "br": 0},
+  {"url": "UnchartedWaters2/Content/Paks/UnchartedWaters2-Wasm.ucas", "size": 23584016, "sha1": "8767cc4946e0802328d75f0ddf06f6654b6bbb78", "br": 0},
+  {"url": "UnchartedWaters2/Content/Paks/UnchartedWaters2-Wasm.utoc", "size": 112968, "sha1": "5c158516d3e4e146278ae8dddba3bc5d52a6a48e", "br": 61970},
+  {"url": "UnchartedWaters2/Content/Paks/global.ucas", "size": 3861584, "sha1": "703c431fff90e335903002550aa0ed346d53f256", "br": 0},
+  {"url": "UnchartedWaters2/Content/Paks/global.utoc", "size": 902, "sha1": "085cb1e710d2d753967bd48cd2f96a9a6a166ae9", "br": 0},
+  {"url": "UnchartedWaters2/Content/ShaderArchive-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 5629296, "sha1": "23bf3ffe72d527d970cbe0615746b1423d306b30", "br": 3307488, "tier": "deferred"},
+  {"url": "UnchartedWaters2/Content/ShaderArchive-UnchartedWaters2-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.ushaderbytecode", "size": 1796526, "sha1": "566c3a3584d378ff5d4a2be1c0257ac72bcb4ff9", "br": 1061040, "tier": "deferred"},
+  {"url": "UnchartedWaters2/Content/ShaderTypeInfo-Global-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 23192, "sha1": "1795fc74ee4be3bb44f80d69b5936d2d42c8909d", "br": 7847, "tier": "deferred"},
+  {"url": "UnchartedWaters2/Content/ShaderTypeInfo-UnchartedWaters2-SF_WEBGPU_ES3_1_DEFERRED-SP_WEBGPU_ES3_1_DEFERRED.stinfo", "size": 7392, "sha1": "d677f19854aa07f15750f60fad81257f15afd938", "br": 1033, "tier": "deferred"}
+]
